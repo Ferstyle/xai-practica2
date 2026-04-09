@@ -43,18 +43,50 @@ public class RemoteMapUDPservidor {
 		LSimLogger.log(Level.INFO, "server_port: " + server_port);
 		LSimLogger.log(Level.INFO, "map: " + map);
 
-		// Server waits for requests a maximum time (timeout_time)
 		Timer timer = new Timer();
 		timer.schedule(
-				new TimerTask() {
-					@Override
-					public void run() {
-						System.exit(0);
-					}
-				},
-				90000 // 90 seconds
-				); 
+			new TimerTask() {
+				@Override
+				public void run() {
+					System.exit(0);
+				}
+			},
+			90000
+		); 
 
-		/* Implementa la part servidor UDP / implement UDP server's side / implementa la parte servidor UDP */	  
+		try {
+			DatagramSocket socket = new DatagramSocket(server_port);
+
+			while (true) {
+
+				byte[] receiveData = new byte[1024];
+				DatagramPacket receivePacket = new DatagramPacket(receiveData, receiveData.length);
+
+				socket.receive(receivePacket);
+
+				String key = new String(
+					receivePacket.getData(),
+					0,
+					receivePacket.getLength()
+				);
+
+				String value = map.get(key);
+				if (value == null) value = "null";
+
+				byte[] sendData = value.getBytes();
+
+				DatagramPacket sendPacket = new DatagramPacket(
+					sendData,
+					sendData.length,
+					receivePacket.getAddress(),
+					receivePacket.getPort()
+				);
+
+				socket.send(sendPacket);
+			}
+
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
 	}
 }

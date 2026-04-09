@@ -76,6 +76,44 @@ public class RemoteMapUDPclient {
 
 		/* Implementa la part client UDP / Implement UDP client's side / Implementa la parte cliente UDP */
 		
+		try {
+		    // 1. Crear socket
+		    socket = new DatagramSocket();
+
+		    // 2. Preparar dirección del servidor
+		    InetAddress address = InetAddress.getByName(server_address);
+
+		    // 3. Preparar mensaje (clave)
+		    byte[] sendData = key.getBytes();
+
+		    DatagramPacket sendPacket = new DatagramPacket(
+		            sendData, sendData.length, address, server_port);
+
+		    // 4. Enviar paquete
+		    socket.send(sendPacket);
+
+		    // 5. Preparar buffer para recibir respuesta
+		    byte[] receiveData = new byte[1024];
+		    DatagramPacket receivePacket = new DatagramPacket(
+		            receiveData, receiveData.length);
+
+		    // 6. Recibir respuesta
+		    socket.receive(receivePacket);
+
+		    // 7. Convertir respuesta a String
+		    resposta = new String(
+		            receivePacket.getData(),
+		            0,
+		            receivePacket.getLength()
+		    );
+
+		    // 8. Cerrar socket
+		    socket.close();
+
+		} catch (Exception e) {
+		    e.printStackTrace();
+		}
+		
 		return resposta;
 	}
 }
