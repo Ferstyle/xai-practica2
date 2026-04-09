@@ -1,0 +1,4 @@
+06-04-2026 10:37:57:209 udp_servidor [INFO] : inici servidor
+06-04-2026 10:37:57:213 udp_servidor [INFO] : Inici RemoteMapUDPservidor 
+06-04-2026 10:37:57:213 udp_servidor [INFO] : server_port: 5836
+06-04-2026 10:37:57:213 udp_servidor [INFO] : map: {k1=One, k3=Eleven, k4=Twenty-one}
